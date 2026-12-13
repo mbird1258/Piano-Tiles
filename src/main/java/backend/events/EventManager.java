@@ -26,7 +26,7 @@ public class EventManager {
         }
     }
 
-    public void Update(List<String> keyPresses, float time) {
+    public void update(List<String> keyPresses, float time) {
         for (int lane : activeLanes) {
             InputManager inputManager = laneInputManagers.get(lane);
             TimingManager timingManager = laneTimingManagers.get(lane);
@@ -38,5 +38,9 @@ public class EventManager {
                 activeLanes.remove(Integer.valueOf(lane));
             }
         }
+    }
+
+    public boolean finished() {
+        return activeLanes.size() == 0;
     }
 }
