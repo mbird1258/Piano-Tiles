@@ -1,4 +1,4 @@
-package backend.events;
+package backend.events.inputs;
 public enum InputState {
     PRESS,
     DOWN,

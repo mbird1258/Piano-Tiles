@@ -1,4 +1,4 @@
-package backend.events;
+package backend.events.inputs;
 import java.util.List;
 public class InputManager {
     private final String key;
