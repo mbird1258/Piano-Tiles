@@ -1,4 +1,4 @@
-package src.main.java.backend.song;
+package backend.song;
 public abstract class Note {
     private final long lane;
     private final double t0;

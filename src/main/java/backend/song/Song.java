@@ -1,4 +1,4 @@
-package src.main.java.backend.song;
+package backend.song;
 public interface Song {
     void readFile();
     

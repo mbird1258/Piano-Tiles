@@ -1,4 +1,4 @@
-package src.main.java.backend.events;
+package backend.events;
 public interface TimingJudge {
-
+    
 }
