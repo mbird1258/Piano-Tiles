@@ -37,10 +37,7 @@ public class TimingManager {
     }
 
     public boolean terminated() {
-        if (note == null) {
-            return true;
-        }
-        return false;
+        return note == null;
     }
 
     public int getFrameHits() {
