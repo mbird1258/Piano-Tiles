@@ -34,4 +34,8 @@ public class InputManager {
             }
         }
     }
+
+    public InputState getState() {
+        return state;
+    }
 }

@@ -1,27 +1,22 @@
 package backend.events;
-import java.util.List;
 import backend.events.inputs.InputState;
 import backend.song.Note;
 public class TimingManager {
-    private final Note[] nextNotes;
+    private Note note;
     
-    public TimingManager() {
-        nextNotes = null; // TODO: Initialize nextNotes
+    public TimingManager(Note firstNote) {
+        this.note = firstNote;
     }
 
-    public void update(float time, List<InputState> inputStates) {
-        for (int lane = 0; lane<nextNotes.length; lane++) {
-            Note note = nextNotes[lane];
-            
-            note.update(time);
-            
-            // TODO: scoring mechanism
+    public void update(float time, InputState inputState) {
+        note.update(time);
+        
+        // TODO: scoring mechanism
 
-            if (note.finished() && 
-                   (inputStates.get(lane) == InputState.RELEASE || 
-                    inputStates.get(lane) == InputState.UP)) {
-                nextNotes[lane] = null; // TODO: get next note for lane
-            }
+        if (note.finished() && 
+                (inputState == InputState.RELEASE || 
+                inputState == InputState.UP)) {
+            note = null; // TODO: get next note for lane
         }
     }
 }
