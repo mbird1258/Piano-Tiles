@@ -1,20 +1,24 @@
 package backend.song;
-public abstract class Note {
-    private final long lane;
-    private final double t0;
-    private final double t1;
-    private boolean hit = false;
+public class Note {
+    private final double startTime;
+    private final double endTime;
+    private double nextHitTime;
+    private int hits; // hits are interpolated inclusive of startTime and exclusive of endTime
 
-    protected Note(long lane, double t0, double t1) {
-        this.lane = lane;
-        this.t0 = t0;
-        this.t1 = t1;
+    public Note(double startTime, double endTime, int hits) {
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.nextHitTime = startTime;
     }
 
-    protected long lane() {return lane;}
-    protected double t0() {return t0;}
-    protected double t1() {return t1;}
-    protected boolean getHit() {return hit;}
+    public void update(float time) {
+        if (time > nextHitTime) {
+            nextHitTime += (endTime-startTime)/hits;
+            hits -= 1;
+        }
+    }
 
-    protected void setHit() {hit = true;}
+    public boolean finished() {
+        return hits == 0;
+    }
 }
