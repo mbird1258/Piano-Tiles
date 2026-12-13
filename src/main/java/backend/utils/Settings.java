@@ -1,5 +1,7 @@
 package backend.utils;
+
 public interface Settings {
     void readConfig();
+
     void song();
 }

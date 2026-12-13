@@ -1,4 +1,5 @@
 package backend.song;
+
 public class Note {
     private final double startTime;
     private final double endTime;
@@ -17,7 +18,7 @@ public class Note {
         frameHits = 0;
 
         while (time > nextHitTime && hits > 0) {
-            nextHitTime += (endTime-startTime)/hits;
+            nextHitTime += (endTime - startTime) / hits;
             hits -= 1;
             frameHits += 1;
         }

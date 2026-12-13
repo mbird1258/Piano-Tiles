@@ -1,14 +1,16 @@
 package backend.events.inputs;
+
 import java.util.List;
+
 public class InputManager {
     private final String key;
     private InputState state;
-    
+
     public InputManager(String key) {
         this.key = key;
         this.state = InputState.UP;
     }
-    
+
     public void update(List<String> keyPresses) {
         if (keyPresses.contains(key)) {
             switch (state) {
