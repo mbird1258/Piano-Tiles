@@ -31,8 +31,9 @@ public class TimingManager {
 
             if (inputEvent.state() == InputEvent.State.DOWN) {
                 score += scorer.score(inputEvent.time(), note.getJudgeTime(), note.getJudgeInterval());
-                note.increment();
             }
+
+            note.increment();
 
             if (note.finished()) {
                 nextNote();
