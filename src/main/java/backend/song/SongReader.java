@@ -12,17 +12,16 @@ import backend.song.note.Note;
 import backend.song.note.ShortNote;
 
 public class SongReader {
-    private final Path file;
-
-    public SongReader(Path file) {
-        this.file = file;
-    }
-
-    public List<List<Note>> readFile() {
+    public static Beatmap readFile(Path file) {
         try {
             List<String> lines = Files.readAllLines(file);
 
-            int lanes = Integer.parseInt(lines.get(0));
+            List<String> parameters = List.of(lines.get(0).split(","));
+
+            int lanes = Integer.parseInt(parameters.get(0));
+            double lifeDrainRate = Double.parseDouble(parameters.get(1));
+            double lifeGainPerScore = Double.parseDouble(parameters.get(2));
+
             ArrayList<ArrayList<Note>> beatmap = new ArrayList<ArrayList<Note>>();
             for (int i = 0; i < lanes; i++) {
                 beatmap.add(new ArrayList<Note>());
@@ -47,9 +46,9 @@ public class SongReader {
                 }
             }
 
-            return beatmap.stream()
-                    .map(sublist -> List.copyOf(sublist))
-                    .toList();
+            return new Beatmap(beatmap.stream().map(sublist -> List.copyOf(sublist)).toList(),
+                    lifeDrainRate,
+                    lifeGainPerScore);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

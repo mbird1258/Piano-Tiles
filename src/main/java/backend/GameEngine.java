@@ -1,5 +1,40 @@
 package backend;
 
-public interface GameEngine {
+import java.nio.file.Path;
+import java.util.List;
 
+import backend.events.EventManager;
+import backend.events.HealthBar;
+import backend.events.inputs.InputEvent;
+import backend.events.score.Scorer;
+import backend.song.Beatmap;
+import backend.song.SongReader;
+import backend.utils.AudioPlayer;
+import backend.utils.Clock;
+import backend.utils.Settings;
+
+public class GameEngine {
+    private final AudioPlayer audioPlayer;
+    private final Clock clock;
+    private final HealthBar healthbar;
+    private final EventManager eventManager;
+    private double score;
+
+    public GameEngine(Path beatmapFile, Path songFile, Path settingsFile, Scorer scorer) {
+        Settings.readConfig(settingsFile);
+
+        Beatmap beatmap = SongReader.readFile(beatmapFile);
+
+        this.audioPlayer = new AudioPlayer(songFile);
+        this.clock = new Clock(audioPlayer);
+        this.healthbar = new HealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier,
+                beatmap.lifeGainPerScore() * Settings.lifeGainModifier);
+        this.eventManager = new EventManager(0, Settings.laneKeys, beatmap, scorer, healthbar);
+    }
+
+    public void update(List<InputEvent> inputEvents) {
+        double time = clock.getTime();
+
+        score += eventManager.update(time, inputEvents);
+    }
 }
