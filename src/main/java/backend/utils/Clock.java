@@ -1,13 +1,13 @@
 package backend.utils;
 
 public class Clock {
-    private final long startTime;
+    private final AudioPlayer audioPlayer;
 
-    public Clock() {
-        startTime = System.nanoTime();
+    public Clock(AudioPlayer audioPlayer) {
+        this.audioPlayer = audioPlayer;
     }
 
     public double getTime() {
-        return (System.nanoTime() - startTime) * 1e-9;
+        return audioPlayer.elapsedTime();
     }
 }

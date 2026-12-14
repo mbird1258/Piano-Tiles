@@ -26,4 +26,8 @@ public class AudioPlayer {
     public void pause() {
         clip.stop();
     }
+
+    public double elapsedTime() {
+        return clip.getMicrosecondPosition() * 1e-6;
+    }
 }
