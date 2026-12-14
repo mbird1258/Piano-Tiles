@@ -32,4 +32,12 @@ public class LongNote extends Note {
     public boolean finished() {
         return hitIndex == hits;
     }
+
+    public double getScoreModifier() {
+        if (hitIndex == 0) {
+            return 1;
+        } else {
+            return 0.2;
+        }
+    }
 }

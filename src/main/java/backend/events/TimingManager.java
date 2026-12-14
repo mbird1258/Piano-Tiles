@@ -30,7 +30,8 @@ public class TimingManager {
             InputEvent inputEvent = inputManager.getLast();
 
             if (inputEvent.state() == InputEvent.State.DOWN) {
-                score += scorer.score(inputEvent.time(), note.getJudgeTime(), note.getJudgeInterval());
+                score += scorer.score(inputEvent.time(), note.getJudgeTime(), note.getJudgeInterval(),
+                        note.getScoreModifier());
             }
 
             note.increment();

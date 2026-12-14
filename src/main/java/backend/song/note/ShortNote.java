@@ -26,4 +26,8 @@ public class ShortNote extends Note {
     public boolean finished() {
         return hit;
     }
+
+    public double getScoreModifier() {
+        return 1;
+    }
 }

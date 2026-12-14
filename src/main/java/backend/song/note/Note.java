@@ -20,4 +20,6 @@ public abstract class Note {
     public abstract void increment();
 
     public abstract boolean finished();
+
+    public abstract double getScoreModifier();
 }
