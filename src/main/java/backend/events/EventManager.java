@@ -1,46 +1,36 @@
 package backend.events;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
-import backend.events.inputs.InputManager;
+import backend.events.score.Scorer;
+import backend.events.inputs.InputEvent;
 import backend.song.Beatmap;
 
 public class EventManager {
-    private final List<InputManager> laneInputManagers;
-    private final List<TimingManager> laneTimingManagers;
-    private final ArrayList<Integer> activeLanes;
+    private List<TimingManager> laneTimingManagers;
 
-    public EventManager(List<String> laneKeys, Beatmap song) {
-        laneInputManagers = laneKeys.stream()
-                .map(key -> new InputManager(key))
+    public EventManager(float time, List<String> laneKeys, Beatmap song, Scorer scorer) {
+        laneTimingManagers = IntStream.range(0, laneKeys.size())
+                .mapToObj(lane -> new TimingManager(time, laneKeys.get(lane), song.beatmap().get(lane), scorer))
                 .toList();
-
-        laneTimingManagers = song.getBeatmap().stream()
-                .map(noteLane -> new TimingManager(noteLane))
-                .toList();
-
-        activeLanes = new ArrayList<>(laneKeys.size());
-        for (int i = 0; i < laneKeys.size(); i++) {
-            activeLanes.add(i);
-        }
     }
 
-    public void update(List<String> keyPresses, float time) {
-        for (int lane : activeLanes) {
-            InputManager inputManager = laneInputManagers.get(lane);
-            TimingManager timingManager = laneTimingManagers.get(lane);
+    public float update(float time, List<InputEvent> inputEvents) {
+        float score = 0;
 
-            inputManager.update(keyPresses);
-            timingManager.update(time, inputManager.getState());
+        for (TimingManager timingManager : laneTimingManagers) {
+            score += timingManager.update(time, inputEvents);
 
-            if (timingManager.terminated()) {
-                activeLanes.remove(Integer.valueOf(lane));
+            if (timingManager.finished()) {
+                laneTimingManagers.remove(timingManager);
             }
         }
+
+        return score;
     }
 
     public boolean finished() {
-        return activeLanes.size() == 0;
+        return laneTimingManagers.size() == 0;
     }
 }

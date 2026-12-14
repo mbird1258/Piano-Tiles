@@ -7,6 +7,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import backend.song.note.Note;
+
 public class SongReader {
     private final Path file;
 

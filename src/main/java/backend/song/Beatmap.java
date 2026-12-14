@@ -2,14 +2,7 @@ package backend.song;
 
 import java.util.List;
 
-public class Beatmap {
-    private final List<List<Note>> beatmap;
+import backend.song.note.Note;
 
-    public Beatmap(List<List<Note>> beatmap) {
-        this.beatmap = beatmap;
-    }
-
-    public List<List<Note>> getBeatmap() {
-        return beatmap;
-    }
+public record Beatmap(List<List<Note>> beatmap) {
 }

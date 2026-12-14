@@ -4,40 +4,32 @@ import java.util.List;
 
 public class InputManager {
     private final String key;
-    private InputState state;
+    private InputEvent lastInputEvent;
 
-    public InputManager(String key) {
+    public InputManager(float time, String key) {
         this.key = key;
-        this.state = InputState.UP;
+        lastInputEvent = new InputEvent(time, key, InputEvent.State.UP);
     }
 
-    public void update(List<String> keyPresses) {
-        if (keyPresses.contains(key)) {
-            switch (state) {
-                case InputState.PRESS:
-                    this.state = InputState.DOWN;
-                case InputState.DOWN:
-                    this.state = InputState.DOWN;
-                case InputState.RELEASE:
-                    this.state = InputState.PRESS;
-                case InputState.UP:
-                    this.state = InputState.PRESS;
-            }
-        } else {
-            switch (state) {
-                case InputState.PRESS:
-                    this.state = InputState.RELEASE;
-                case InputState.DOWN:
-                    this.state = InputState.RELEASE;
-                case InputState.RELEASE:
-                    this.state = InputState.UP;
-                case InputState.UP:
-                    this.state = InputState.UP;
+    public void update(List<InputEvent> events) {
+        for (InputEvent event : events) {
+            if (event.key().equals(key) && event.time() > lastInputEvent.time()) {
+                lastInputEvent = event;
             }
         }
     }
 
-    public InputState getState() {
-        return state;
+    public void update(float maxTime, List<InputEvent> events) {
+        for (InputEvent event : events) {
+            if (event.key().equals(key) &&
+                    event.time() > lastInputEvent.time() &&
+                    event.time() < maxTime) {
+                lastInputEvent = event;
+            }
+        }
+    }
+
+    public InputEvent getLast() {
+        return lastInputEvent;
     }
 }

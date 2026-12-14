@@ -2,45 +2,55 @@ package backend.events;
 
 import java.util.List;
 
-import backend.events.inputs.InputState;
-import backend.song.Note;
+import backend.events.inputs.InputEvent;
+import backend.events.inputs.InputManager;
+import backend.events.score.Scorer;
+import backend.song.note.Note;
 
 public class TimingManager {
     private final List<Note> noteLane;
+    private final InputManager inputManager;
     private Note note;
     private int noteIndex;
-    private int frameHits;
+    private Scorer scorer;
 
-    public TimingManager(List<Note> noteLane) {
+    public TimingManager(float time, String key, List<Note> noteLane, Scorer scorer) {
         this.noteLane = noteLane;
         this.note = noteLane.get(0);
         this.noteIndex = 0;
+        inputManager = new InputManager(time, key);
+        this.scorer = scorer;
     }
 
-    public void update(float time, InputState inputState) {
-        note.update(time);
+    public float update(float time, List<InputEvent> inputEvents) {
+        float score = 0;
 
-        if (inputState != InputState.UP) {
-            frameHits = note.getFrameHits();
-        } else {
-            frameHits = 0;
-        }
+        while (note != null && time > note.getCheckTime()) {
+            inputManager.update(note.getCheckTime(), inputEvents);
+            InputEvent inputEvent = inputManager.getLast();
 
-        if (note.finished() && inputState != InputState.DOWN) {
-            noteIndex += 1;
-            if (noteIndex >= noteLane.size()) {
-                note = null;
-            } else {
-                note = noteLane.get(noteIndex);
+            if (inputEvent.state() == InputEvent.State.DOWN) {
+                score += scorer.score(inputEvent.time(), note.getJudgeTime(), note.getJudgeInterval());
+            }
+
+            if (note.finished()) {
+                incrementNote();
             }
         }
+
+        return score;
     }
 
-    public boolean terminated() {
+    private void incrementNote() {
+        noteIndex++;
+        if (noteIndex >= noteLane.size()) {
+            note = null;
+        } else {
+            note = noteLane.get(noteIndex);
+        }
+    }
+
+    public boolean finished() {
         return note == null;
-    }
-
-    public int getFrameHits() {
-        return frameHits;
     }
 }
