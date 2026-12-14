@@ -1,5 +1,23 @@
 package backend.events;
 
-public interface HealthBar {
+public class HealthBar {
+    private final double drainRate;
+    private final double gainPerScore;
+    private Double lastUpdateTime;
+    private double health;
 
+    public HealthBar(double drainRate, double gainPerScore) {
+        this.drainRate = drainRate;
+        this.gainPerScore = gainPerScore;
+        this.lastUpdateTime = null;
+    }
+
+    public void update(double time, double score) {
+        health = Math.clamp(health - drainRate * (time - lastUpdateTime) + gainPerScore * (score), 0, 1);
+        lastUpdateTime = time;
+    }
+
+    public boolean dead() {
+        return health == 0;
+    }
 }
