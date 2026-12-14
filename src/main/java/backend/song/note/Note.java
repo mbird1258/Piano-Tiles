@@ -15,7 +15,7 @@ public abstract class Note {
 
     public double getCheckTime() {
         return getJudgeTime() + getJudgeInterval();
-    };
+    }
 
     public abstract void increment();
 
