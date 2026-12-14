@@ -6,7 +6,7 @@ public class InputManager {
     private final String key;
     private InputEvent lastInputEvent;
 
-    public InputManager(float time, String key) {
+    public InputManager(double time, String key) {
         this.key = key;
         lastInputEvent = new InputEvent(time, key, InputEvent.State.UP);
     }
@@ -19,7 +19,7 @@ public class InputManager {
         }
     }
 
-    public void update(float maxTime, List<InputEvent> events) {
+    public void update(double maxTime, List<InputEvent> events) {
         for (InputEvent event : events) {
             if (event.key().equals(key) &&
                     event.time() > lastInputEvent.time() &&

@@ -9,13 +9,15 @@ public abstract class Note {
         this.endTime = endTime;
     }
 
-    public abstract float getJudgeTime();
+    public abstract double getJudgeTime();
 
-    public abstract float getJudgeInterval();
+    public abstract double getJudgeInterval();
 
-    public float getCheckTime() {
+    public double getCheckTime() {
         return getJudgeTime() + getJudgeInterval();
     };
+
+    public abstract void increment();
 
     public abstract boolean finished();
 }

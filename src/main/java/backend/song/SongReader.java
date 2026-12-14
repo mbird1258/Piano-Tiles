@@ -30,8 +30,8 @@ public class SongReader {
                 String[] cells = line.split(",");
 
                 int lane = Integer.parseInt(cells[0]);
-                float startTime = Float.parseFloat(cells[1]);
-                float endTime = Float.parseFloat(cells[2]);
+                double startTime = Double.parseDouble(cells[1]);
+                double endTime = Double.parseDouble(cells[2]);
                 int hits = Integer.parseInt(cells[3]);
 
                 beatmap.get(lane).add(new Note(startTime, endTime, hits));

@@ -14,7 +14,7 @@ public class TimingManager {
     private int noteIndex;
     private Scorer scorer;
 
-    public TimingManager(float time, String key, List<Note> noteLane, Scorer scorer) {
+    public TimingManager(double time, String key, List<Note> noteLane, Scorer scorer) {
         this.noteLane = noteLane;
         this.note = noteLane.get(0);
         this.noteIndex = 0;
@@ -22,8 +22,8 @@ public class TimingManager {
         this.scorer = scorer;
     }
 
-    public float update(float time, List<InputEvent> inputEvents) {
-        float score = 0;
+    public double update(double time, List<InputEvent> inputEvents) {
+        double score = 0;
 
         while (note != null && time > note.getCheckTime()) {
             inputManager.update(note.getCheckTime(), inputEvents);
@@ -31,17 +31,18 @@ public class TimingManager {
 
             if (inputEvent.state() == InputEvent.State.DOWN) {
                 score += scorer.score(inputEvent.time(), note.getJudgeTime(), note.getJudgeInterval());
+                note.increment();
             }
 
             if (note.finished()) {
-                incrementNote();
+                nextNote();
             }
         }
 
         return score;
     }
 
-    private void incrementNote() {
+    private void nextNote() {
         noteIndex++;
         if (noteIndex >= noteLane.size()) {
             note = null;
