@@ -8,12 +8,15 @@ import backend.events.inputs.InputEvent;
 import backend.song.Beatmap;
 
 public class EventManager {
+    private final HealthBar healthBar;
     private List<TimingManager> laneTimingManagers;
 
-    public EventManager(double time, List<String> laneKeys, Beatmap song, Scorer scorer) {
+    public EventManager(double time, List<String> laneKeys, Beatmap song, Scorer scorer, HealthBar healthBar) {
         laneTimingManagers = IntStream.range(0, laneKeys.size())
                 .mapToObj(lane -> new TimingManager(time, laneKeys.get(lane), song.beatmap().get(lane), scorer))
                 .toList();
+
+        this.healthBar = healthBar;
     }
 
     public double update(double time, List<InputEvent> inputEvents) {
@@ -26,6 +29,8 @@ public class EventManager {
                 laneTimingManagers.remove(timingManager);
             }
         }
+
+        healthBar.update(time, score);
 
         return score;
     }
