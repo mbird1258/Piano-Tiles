@@ -20,7 +20,7 @@ public final class ShortNote extends Note {
         return startTime + judgeInterval;
     }
 
-    public double getScore(InputManager inputManager, Scorer scorer) {
+    public double judgeScore(InputManager inputManager, Scorer scorer) {
         InputEvent lastDown = inputManager.getLastDown();
 
         if (lastDown == null) {

@@ -22,11 +22,11 @@ public final class LongNote extends Note {
         if (hitIndex == 0) {
             return startTime + judgeInterval;
         } else {
-            return startTime + (double) hitIndex / hits * (endTime - startTime);
+            return startTime + (double) hitIndex / (hits - 1) * (endTime - startTime);
         }
     }
 
-    public double getScore(InputManager inputManager, Scorer scorer) {
+    public double judgeScore(InputManager inputManager, Scorer scorer) {
         InputEvent lastDown = inputManager.getLastDown();
         InputEvent last = inputManager.getLast();
 

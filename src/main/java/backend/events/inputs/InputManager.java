@@ -35,6 +35,12 @@ public class InputManager {
                     event.time() > lastInputEvent.time() &&
                     event.time() < maxTime) {
                 lastInputEvent = event;
+
+                if (event.state().equals(InputEvent.State.UP)) {
+                    lastInputEventUp = event;
+                } else {
+                    lastInputEventDown = event;
+                }
             }
         }
     }

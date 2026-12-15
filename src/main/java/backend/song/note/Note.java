@@ -22,7 +22,7 @@ public abstract sealed class Note permits ShortNote, LongNote {
 
     public abstract double getCheckTime();
 
-    public abstract double getScore(InputManager inputManager, Scorer scorer);
+    public abstract double judgeScore(InputManager inputManager, Scorer scorer);
 
     public abstract void increment();
 

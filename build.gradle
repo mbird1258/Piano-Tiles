@@ -12,6 +12,12 @@ dependencies {
     implementation 'com.badlogicgames.gdx:gdx-platform:1.13.1:natives-desktop'
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
 application {
     mainClass = 'Engine'
     applicationDefaultJvmArgs = ['-XstartOnFirstThread']
@@ -19,14 +25,4 @@ application {
 
 tasks.named('run') {
     workingDir = file('src/main')
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
-}
-
-plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }

@@ -25,14 +25,18 @@ public class TimingManager {
     public double update(double time, List<InputEvent> inputEvents) {
         double score = 0;
 
+        if (note == null) {
+            return 0;
+        }
+
         if (time <= note.getCheckTime()) {
             inputManager.update(inputEvents);
         }
 
-        while (note != null && time > note.getCheckTime()) {
+        while (note != null && time >= note.getCheckTime()) {
             inputManager.update(note.getCheckTime(), inputEvents);
 
-            note.getScore(inputManager, scorer);
+            score += note.judgeScore(inputManager, scorer);
 
             note.increment();
 
