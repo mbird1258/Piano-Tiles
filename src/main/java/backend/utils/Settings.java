@@ -24,6 +24,8 @@ public class Settings {
     public static String healthBarFillHex;
     public static String healthBarBackHex;
     public static double lanePadding;
+    public static double perfectTime;
+    public static double perfectScore;
 
     public static int aspectX = 1920;
     public static int aspectY = 1080;
@@ -52,6 +54,8 @@ public class Settings {
             healthBarFillHex = settings.get(13);
             healthBarBackHex = settings.get(14);
             lanePadding = Double.parseDouble(settings.get(15));
+            perfectTime = Double.parseDouble(settings.get(16));
+            perfectScore = Double.parseDouble(settings.get(17));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

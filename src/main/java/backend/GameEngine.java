@@ -20,16 +20,14 @@ public class GameEngine {
     private final EventManager eventManager;
     private final Beatmap beatmap;
 
-    public GameEngine(Path beatmapFile, Path songFile, Path settingsFile, Scorer scorer) {
-        Settings.readConfig(settingsFile);
-
+    public GameEngine(Path beatmapFile, Path songFile, Scorer scorer) {
         beatmap = SongReader.readFile(beatmapFile);
 
         this.audioPlayer = new AudioPlayer(songFile);
         this.clock = new Clock(audioPlayer);
         this.healthbar = new HealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier,
                 beatmap.lifeGainPerScore() * Settings.lifeGainModifier);
-        this.eventManager = new EventManager(0, Settings.laneKeys, beatmap, scorer, healthbar);
+        this.eventManager = new EventManager(0, Settings.laneKeys, new Beatmap(beatmap), scorer, healthbar);
     }
 
     public void start() {

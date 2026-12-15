@@ -1,5 +1,8 @@
 package backend.song.note;
 
+import backend.events.inputs.InputManager;
+import backend.events.score.Scorer;
+
 public abstract sealed class Note permits ShortNote, LongNote {
     protected final double startTime;
     protected final double endTime;
@@ -17,17 +20,11 @@ public abstract sealed class Note permits ShortNote, LongNote {
         return endTime;
     }
 
-    public abstract double getJudgeTime();
+    public abstract double getCheckTime();
 
-    public abstract double getJudgeInterval();
-
-    public double getCheckTime() {
-        return getJudgeTime() + getJudgeInterval();
-    }
+    public abstract double getScore(InputManager inputManager, Scorer scorer);
 
     public abstract void increment();
 
     public abstract boolean finished();
-
-    public abstract double getScoreModifier();
 }

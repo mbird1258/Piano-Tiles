@@ -28,7 +28,7 @@ public class SongReader {
                 beatmap.add(new ArrayList<Note>());
             }
 
-            for (String line : lines.subList(2, lines.size())) {
+            for (String line : lines.subList(1, lines.size())) {
                 String[] cells = line.split(",");
 
                 int type = Integer.parseInt(cells[0]);
@@ -40,10 +40,12 @@ public class SongReader {
                 switch (type) {
                     case 0:
                         beatmap.get(lane).add(new ShortNote(startTime, endTime, judgeInterval));
+                        break;
 
                     case 1:
                         int hits = Integer.parseInt(cells[5]);
                         beatmap.get(lane).add(new LongNote(startTime, endTime, judgeInterval, hits));
+                        break;
                 }
             }
 

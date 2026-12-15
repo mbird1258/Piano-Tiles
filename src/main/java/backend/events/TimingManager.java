@@ -10,13 +10,13 @@ import backend.song.note.Note;
 public class TimingManager {
     private final List<Note> noteLane;
     private final InputManager inputManager;
+    private final Scorer scorer;
     private Note note;
     private int noteIndex;
-    private Scorer scorer;
 
     public TimingManager(double time, String key, List<Note> noteLane, Scorer scorer) {
         this.noteLane = noteLane;
-        this.note = noteLane.get(0);
+        this.note = noteLane.size() > 0 ? noteLane.get(0) : null;
         this.noteIndex = 0;
         inputManager = new InputManager(time, key);
         this.scorer = scorer;
@@ -25,14 +25,14 @@ public class TimingManager {
     public double update(double time, List<InputEvent> inputEvents) {
         double score = 0;
 
+        if (time <= note.getCheckTime()) {
+            inputManager.update(inputEvents);
+        }
+
         while (note != null && time > note.getCheckTime()) {
             inputManager.update(note.getCheckTime(), inputEvents);
-            InputEvent inputEvent = inputManager.getLast();
 
-            if (inputEvent.state() == InputEvent.State.DOWN) {
-                score += scorer.score(inputEvent.time(), note.getJudgeTime(), note.getJudgeInterval(),
-                        note.getScoreModifier());
-            }
+            note.getScore(inputManager, scorer);
 
             note.increment();
 

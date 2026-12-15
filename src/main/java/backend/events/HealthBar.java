@@ -3,13 +3,14 @@ package backend.events;
 public class HealthBar {
     private final double drainRate;
     private final double gainPerScore;
-    private Double lastUpdateTime;
+    private double lastUpdateTime;
     private double health;
 
     public HealthBar(double drainRate, double gainPerScore) {
         this.drainRate = drainRate;
         this.gainPerScore = gainPerScore;
-        this.lastUpdateTime = null;
+        this.lastUpdateTime = 0;
+        this.health = 1;
     }
 
     public void update(double time, double score) {

@@ -25,12 +25,17 @@ public class ScreenDrawer {
         List<DrawObject> out = new ArrayList<>();
 
         // order determines layering
+        out.add(drawBackground());
         out.addAll(drawNotes(beatmap, time));
         out.addAll(drawLaneLines());
         out.addAll(drawHealthBar(state.health()));
         out.add(drawScore(state.score()));
 
         return List.copyOf(out);
+    }
+
+    private DrawObject drawBackground() {
+        return new DrawObject.Sprite(assets.getBackgroundTexture(), 0, 0);
     }
 
     private DrawObject drawScore(double score) {

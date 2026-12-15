@@ -10,7 +10,7 @@ public class Layout {
 
     public Layout(int lanes, double lanePadding, double fallSpeed) {
         this.lanes = lanes;
-        this.laneWidth = Settings.aspectX / lanes;
+        this.laneWidth = (double) Settings.aspectX / lanes;
         this.lanePadding = lanePadding;
         this.fallSpeed = fallSpeed;
     }
@@ -44,7 +44,7 @@ public class Layout {
     }
 
     public boolean isVisible(double y1, double y2) {
-        return y2 > 0 || y1 < Settings.aspectY;
+        return y2 > 0 && y1 < Settings.aspectY;
     }
 
     public int getLanes() {

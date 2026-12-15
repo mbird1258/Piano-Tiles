@@ -27,6 +27,14 @@ public class Assets {
         healthBarBackTexture = solid(Color.valueOf(Settings.healthBarBackHex));
     }
 
+    public static Assets load(String folder) {
+        if (!folder.endsWith("/")) {
+            folder += "/";
+        }
+
+        return new Assets(folder);
+    }
+
     private static Texture solid(Color color) {
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pixmap.setColor(color);
@@ -35,14 +43,6 @@ public class Assets {
         pixmap.dispose();
 
         return texture;
-    }
-
-    public static Assets load(String folder) {
-        if (!folder.endsWith("/")) {
-            folder += "/";
-        }
-
-        return new Assets(folder);
     }
 
     public Texture getBackgroundTexture() {

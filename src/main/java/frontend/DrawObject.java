@@ -12,11 +12,11 @@ public sealed interface DrawObject permits DrawObject.Sprite, DrawObject.Text {
 
         public Sprite(Texture texture, double x, double y, boolean centerX, boolean centerY) {
             if (centerX) {
-                x -= texture.getWidth() / 2;
+                x -= (double) texture.getWidth() / 2;
             }
 
             if (centerY) {
-                y -= texture.getHeight() / 2;
+                y -= (double) texture.getHeight() / 2;
             }
 
             this(texture, x, y, texture.getWidth(), texture.getHeight());

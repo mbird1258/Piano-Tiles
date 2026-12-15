@@ -20,3 +20,13 @@ application {
 tasks.named('run') {
     workingDir = file('src/main')
 }
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
