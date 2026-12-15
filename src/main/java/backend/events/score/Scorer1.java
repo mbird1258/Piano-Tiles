@@ -12,7 +12,7 @@ public class Scorer1 implements Scorer {
     public double score(double t1, double t2, double interval, double modifier) {
         // https://www.desmos.com/calculator/wtm4xjwiqx
 
-        if (interval >= perfectTime) {
+        if (perfectTime >= interval) {
             return modifier * perfectScore;
         }
 

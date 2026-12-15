@@ -3,7 +3,6 @@ package backend.song.note;
 import backend.events.inputs.InputEvent;
 import backend.events.inputs.InputManager;
 import backend.events.score.Scorer;
-import backend.utils.Settings;
 
 public final class ShortNote extends Note {
     private final double judgeInterval;
