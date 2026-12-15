@@ -27,9 +27,9 @@ public class Settings {
     public static double perfectTime;
     public static double perfectScore;
 
-    public final static int aspectX = 1920;
-    public final static int aspectY = 1080;
-    public final static double scoreLineY = 165.0 / 1080 * aspectY;
+    public static final int aspectX = 1920;
+    public static final int aspectY = 1080;
+    public static final double scoreLineY = 165.0 / 1080 * aspectY;
 
     public static void readConfig(Path file) {
         try {

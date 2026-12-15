@@ -12,6 +12,10 @@ public class Scorer1 implements Scorer {
     public double score(double t1, double t2, double interval, double modifier) {
         // https://www.desmos.com/calculator/wtm4xjwiqx
 
+        if (interval >= perfectTime) {
+            return modifier * perfectScore;
+        }
+
         return modifier * perfectScore
                 * (1 - Math.pow(Math.max(0, Math.abs(t2 - t1) - perfectTime) / (interval - perfectTime), 2.0 / 3));
     }

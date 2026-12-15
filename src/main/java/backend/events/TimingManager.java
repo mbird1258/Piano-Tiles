@@ -29,10 +29,6 @@ public class TimingManager {
             return 0;
         }
 
-        if (time <= note.getCheckTime()) {
-            inputManager.update(inputEvents);
-        }
-
         while (note != null && time >= note.getCheckTime()) {
             inputManager.update(note.getCheckTime(), inputEvents);
 
@@ -44,6 +40,8 @@ public class TimingManager {
                 nextNote();
             }
         }
+
+        inputManager.update(inputEvents);
 
         return score;
     }

@@ -20,6 +20,8 @@ public abstract sealed class Note permits ShortNote, LongNote {
         return endTime;
     }
 
+    public abstract Note copy();
+
     public abstract double getCheckTime();
 
     public abstract double judgeScore(InputManager inputManager, Scorer scorer);

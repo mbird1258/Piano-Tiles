@@ -13,9 +13,13 @@ public final class LongNote extends Note {
     public LongNote(double startTime, double endTime, double judgeInterval, int hits) {
         super(startTime, endTime);
 
-        this.judgeInterval = Settings.judgeIntervalModifier * judgeInterval;
+        this.judgeInterval = judgeInterval;
         this.hits = hits;
         this.hitIndex = 0;
+    }
+
+    public LongNote copy() {
+        return new LongNote(this.startTime, this.endTime, this.judgeInterval, this.hits);
     }
 
     public double getCheckTime() {

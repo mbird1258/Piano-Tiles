@@ -12,8 +12,12 @@ public final class ShortNote extends Note {
     public ShortNote(double startTime, double endTime, double judgeInterval) {
         super(startTime, endTime);
 
-        this.judgeInterval = Settings.judgeIntervalModifier * judgeInterval;
+        this.judgeInterval = judgeInterval;
         this.hit = false;
+    }
+
+    public ShortNote copy() {
+        return new ShortNote(this.startTime, this.endTime, this.judgeInterval);
     }
 
     public double getCheckTime() {

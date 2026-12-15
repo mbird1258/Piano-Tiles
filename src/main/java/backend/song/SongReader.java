@@ -10,6 +10,7 @@ import java.util.List;
 import backend.song.note.LongNote;
 import backend.song.note.Note;
 import backend.song.note.ShortNote;
+import backend.utils.Settings;
 
 public class SongReader {
     public static Beatmap readFile(Path file) {
@@ -35,7 +36,7 @@ public class SongReader {
                 int lane = Integer.parseInt(cells[1]);
                 double startTime = Double.parseDouble(cells[2]);
                 double endTime = Double.parseDouble(cells[3]);
-                double judgeInterval = Double.parseDouble(cells[4]);
+                double judgeInterval = Settings.judgeIntervalModifier * Double.parseDouble(cells[4]);
 
                 switch (type) {
                     case 0:

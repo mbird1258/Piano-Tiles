@@ -7,7 +7,7 @@ import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
 public class AudioPlayer {
-    Clip clip;
+    private final Clip clip;
 
     public AudioPlayer(Path file) {
         try {
