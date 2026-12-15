@@ -34,7 +34,7 @@ public class EventManager {
 
         healthBar.update(time, score);
 
-        state = new FrameState(score, healthBar.getHealth());
+        state = new FrameState(score, healthBar.getHealth(), healthBar.dead());
     }
 
     public FrameState getState() {

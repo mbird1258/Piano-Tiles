@@ -16,6 +16,18 @@ public class Settings {
     public static double hitVolume;
     public static int windowWidth;
     public static int windowHeight;
+    public static double scoreX;
+    public static double scoreY;
+    public static boolean scoreCenterX;
+    public static boolean scoreCenterY;
+    public static double healthBarHeight;
+    public static String healthBarFillHex;
+    public static String healthBarBackHex;
+    public static double lanePadding;
+
+    public static int aspectX = 1920;
+    public static int aspectY = 1080;
+    public static double scoreLineY = 165.0 / 1080 * aspectY;
 
     public static void readConfig(Path file) {
         try {
@@ -32,6 +44,14 @@ public class Settings {
             hitVolume = Double.parseDouble(settings.get(5));
             windowWidth = Integer.parseInt(settings.get(6));
             windowHeight = Integer.parseInt(settings.get(7));
+            scoreX = Double.parseDouble(settings.get(8));
+            scoreY = Double.parseDouble(settings.get(9));
+            scoreCenterX = Boolean.parseBoolean(settings.get(10));
+            scoreCenterY = Boolean.parseBoolean(settings.get(11));
+            healthBarHeight = Double.parseDouble(settings.get(12));
+            healthBarFillHex = settings.get(13);
+            healthBarBackHex = settings.get(14);
+            lanePadding = Double.parseDouble(settings.get(15));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

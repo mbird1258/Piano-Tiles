@@ -16,3 +16,7 @@ application {
     mainClass = 'Engine'
     applicationDefaultJvmArgs = ['-XstartOnFirstThread']
 }
+
+tasks.named('run') {
+    workingDir = file('src/main')
+}

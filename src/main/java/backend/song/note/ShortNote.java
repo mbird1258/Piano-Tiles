@@ -1,6 +1,6 @@
 package backend.song.note;
 
-public class ShortNote extends Note {
+public final class ShortNote extends Note {
     private final double judgeInterval;
     private boolean hit;
 
