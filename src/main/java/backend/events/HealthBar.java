@@ -17,6 +17,10 @@ public class HealthBar {
         lastUpdateTime = time;
     }
 
+    public double getHealth() {
+        return health;
+    }
+
     public boolean dead() {
         return health == 0;
     }

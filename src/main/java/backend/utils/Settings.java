@@ -12,8 +12,10 @@ public class Settings {
     public static double lifeGainModifier;
     public static double judgeIntervalModifier;
     public static double fallSpeedModifier;
-    public static double MusicVolume;
-    public static double HitVolume;
+    public static double musicVolume;
+    public static double hitVolume;
+    public static int windowWidth;
+    public static int windowHeight;
 
     public static void readConfig(Path file) {
         try {
@@ -26,8 +28,10 @@ public class Settings {
             lifeGainModifier = Double.parseDouble(settings.get(1));
             judgeIntervalModifier = Double.parseDouble(settings.get(2));
             fallSpeedModifier = Double.parseDouble(settings.get(3));
-            MusicVolume = Double.parseDouble(settings.get(4));
-            HitVolume = Double.parseDouble(settings.get(5));
+            musicVolume = Double.parseDouble(settings.get(4));
+            hitVolume = Double.parseDouble(settings.get(5));
+            windowWidth = Integer.parseInt(settings.get(6));
+            windowHeight = Integer.parseInt(settings.get(7));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

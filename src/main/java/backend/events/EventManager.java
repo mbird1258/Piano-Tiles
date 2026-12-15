@@ -4,12 +4,14 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import backend.events.score.Scorer;
+import backend.FrameState;
 import backend.events.inputs.InputEvent;
 import backend.song.Beatmap;
 
 public class EventManager {
     private final HealthBar healthBar;
     private List<TimingManager> laneTimingManagers;
+    private FrameState state;
 
     public EventManager(double time, List<String> laneKeys, Beatmap song, Scorer scorer, HealthBar healthBar) {
         laneTimingManagers = IntStream.range(0, laneKeys.size())
@@ -19,7 +21,7 @@ public class EventManager {
         this.healthBar = healthBar;
     }
 
-    public double update(double time, List<InputEvent> inputEvents) {
+    public void update(double time, List<InputEvent> inputEvents) {
         double score = 0;
 
         for (TimingManager timingManager : laneTimingManagers) {
@@ -32,7 +34,11 @@ public class EventManager {
 
         healthBar.update(time, score);
 
-        return score;
+        state = new FrameState(score, healthBar.getHealth());
+    }
+
+    public FrameState getState() {
+        return state;
     }
 
     public boolean finished() {

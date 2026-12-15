@@ -18,12 +18,12 @@ public class GameEngine {
     private final Clock clock;
     private final HealthBar healthbar;
     private final EventManager eventManager;
-    private double score;
+    private final Beatmap beatmap;
 
     public GameEngine(Path beatmapFile, Path songFile, Path settingsFile, Scorer scorer) {
         Settings.readConfig(settingsFile);
 
-        Beatmap beatmap = SongReader.readFile(beatmapFile);
+        beatmap = SongReader.readFile(beatmapFile);
 
         this.audioPlayer = new AudioPlayer(songFile);
         this.clock = new Clock(audioPlayer);
@@ -32,9 +32,25 @@ public class GameEngine {
         this.eventManager = new EventManager(0, Settings.laneKeys, beatmap, scorer, healthbar);
     }
 
+    public void start() {
+        audioPlayer.play();
+    }
+
     public void update(List<InputEvent> inputEvents) {
         double time = clock.getTime();
 
-        score += eventManager.update(time, inputEvents);
+        eventManager.update(time, inputEvents);
+    }
+
+    public Beatmap getBeatmap() {
+        return beatmap;
+    }
+
+    public FrameState getState() {
+        return eventManager.getState();
+    }
+
+    public double getTime() {
+        return clock.getTime();
     }
 }

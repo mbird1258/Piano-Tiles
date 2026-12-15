@@ -1,0 +1,5 @@
+package backend;
+
+public record FrameState(double score, double health) {
+
+}
