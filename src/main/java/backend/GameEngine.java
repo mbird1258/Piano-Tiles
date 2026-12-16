@@ -1,6 +1,5 @@
 package backend;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import backend.events.EventManager;
@@ -8,7 +7,6 @@ import backend.events.HealthBar;
 import backend.events.inputs.InputEvent;
 import backend.events.score.Scorer;
 import backend.song.Beatmap;
-import backend.song.SongReader;
 import backend.utils.AudioPlayer;
 import backend.utils.Clock;
 import backend.utils.Settings;
@@ -16,22 +14,19 @@ import backend.utils.Settings;
 public class GameEngine {
     private final AudioPlayer audioPlayer;
     private final Clock clock;
-    private final HealthBar healthbar;
     private final EventManager eventManager;
     private final Beatmap beatmap;
 
-    public GameEngine(Path beatmapFile, Path songFile, Scorer scorer) {
-        beatmap = SongReader.readFile(beatmapFile);
-
+    public GameEngine(Beatmap beatmap, Scorer scorer, AudioPlayer audioPlayer, Clock clock, HealthBar healthBar) {
         if (beatmap.beatmap().size() != Settings.laneKeys().size()) {
             throw new RuntimeException("Beatmap lane count & # inputs mismatch");
         }
 
-        this.audioPlayer = new AudioPlayer(songFile);
-        this.clock = new Clock(audioPlayer);
-        this.healthbar = new HealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier(),
-                beatmap.lifeGainPerScore() * Settings.lifeGainModifier());
-        this.eventManager = new EventManager(0, Settings.laneKeys(), new Beatmap(beatmap), scorer, healthbar);
+        this.beatmap = beatmap;
+        this.audioPlayer = audioPlayer;
+        this.clock = clock;
+
+        this.eventManager = new EventManager(0, Settings.laneKeys(), new Beatmap(this.beatmap), scorer, healthBar);
     }
 
     public void start() {
