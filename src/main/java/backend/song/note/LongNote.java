@@ -46,7 +46,7 @@ public final class LongNote extends Note {
         } else {
             if (last.state() == InputEvent.State.DOWN && last.time() >= startTime - judgeInterval
                     && last.time() <= startTime + judgeInterval) {
-                return scorer.score(last.time(), last.time(), judgeInterval, 0.2); // return 0.2*'perfect hit' score
+                return scorer.score(lastDown.time(), startTime, judgeInterval, 0.03);
             } else {
                 return 0;
             }

@@ -1,5 +1,7 @@
 package backend.events.score;
 
+import backend.utils.Settings;
+
 public class Scorer1 implements Scorer {
     private final double perfectTime;
     private final double perfectScore;

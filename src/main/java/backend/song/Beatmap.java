@@ -4,7 +4,8 @@ import java.util.List;
 
 import backend.song.note.Note;
 
-public record Beatmap(List<List<Note>> beatmap, double lifeDrainRate, double lifeGainPerScore, double fallSpeed) {
+public record Beatmap(List<List<Note>> beatmap, double lifeDrainRate, double lifeGainPerScore, double fallSpeed,
+        double inputCost) {
     public Beatmap(Beatmap beatmap) {
         List<List<Note>> beatmapCopy = beatmap.beatmap().stream()
                 .map(laneNotes -> laneNotes.stream()
@@ -12,6 +13,7 @@ public record Beatmap(List<List<Note>> beatmap, double lifeDrainRate, double lif
                         .toList())
                 .toList();
 
-        this(beatmapCopy, beatmap.lifeDrainRate(), beatmap.lifeGainPerScore(), beatmap.fallSpeed());
+        this(beatmapCopy, beatmap.lifeDrainRate(), beatmap.lifeGainPerScore(), beatmap.fallSpeed(),
+                beatmap.inputCost());
     }
 }

@@ -23,6 +23,7 @@ public class SongReader {
             double lifeDrainRate = Double.parseDouble(parameters.get(1));
             double lifeGainPerScore = Double.parseDouble(parameters.get(2));
             double fallSpeed = Double.parseDouble(parameters.get(3));
+            double inputCost = Double.parseDouble(parameters.get(4));
 
             ArrayList<ArrayList<Note>> beatmap = new ArrayList<ArrayList<Note>>();
             for (int i = 0; i < lanes; i++) {
@@ -51,7 +52,7 @@ public class SongReader {
             }
 
             return new Beatmap(beatmap.stream().map(sublist -> List.copyOf(sublist)).toList(), lifeDrainRate,
-                    lifeGainPerScore, fallSpeed);
+                    lifeGainPerScore, fallSpeed, inputCost);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

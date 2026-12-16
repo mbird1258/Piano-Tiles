@@ -14,11 +14,11 @@ public class TimingManager {
     private Note note;
     private int noteIndex;
 
-    public TimingManager(double time, String key, List<Note> noteLane, Scorer scorer) {
+    public TimingManager(double time, String key, List<Note> noteLane, Scorer scorer, double inputCost) {
         this.noteLane = noteLane;
         this.note = noteLane.size() > 0 ? noteLane.get(0) : null;
         this.noteIndex = 0;
-        inputManager = new InputManager(time, key);
+        inputManager = new InputManager(time, key, inputCost);
         this.scorer = scorer;
     }
 
@@ -42,6 +42,8 @@ public class TimingManager {
         }
 
         inputManager.update(inputEvents);
+
+        score -= inputManager.getInputCost();
 
         return score;
     }

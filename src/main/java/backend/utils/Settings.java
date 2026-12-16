@@ -26,6 +26,8 @@ public class Settings {
     public static double lanePadding;
     public static double perfectTime;
     public static double perfectScore;
+    public static double inputCostMult;
+    public static double inputDelay;
 
     public static final int aspectX = 1920;
     public static final int aspectY = 1080;
@@ -56,6 +58,8 @@ public class Settings {
             lanePadding = Double.parseDouble(settings.get(15));
             perfectTime = Double.parseDouble(settings.get(16));
             perfectScore = Double.parseDouble(settings.get(17));
+            inputCostMult = Double.parseDouble(settings.get(18));
+            inputDelay = Double.parseDouble(settings.get(19));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

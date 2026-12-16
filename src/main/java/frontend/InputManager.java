@@ -8,6 +8,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 
 import backend.events.inputs.InputEvent;
+import backend.utils.Settings;
 
 public class InputManager extends InputAdapter {
     private final DoubleSupplier timeSupplier;
@@ -20,7 +21,7 @@ public class InputManager extends InputAdapter {
 
     @Override
     public boolean keyDown(int keycode) {
-        double time = timeSupplier.getAsDouble();
+        double time = timeSupplier.getAsDouble() - Settings.inputDelay;
         String key = Input.Keys.toString(keycode);
 
         this.eventBuffer.add(new InputEvent(time, key, InputEvent.State.DOWN));
@@ -30,7 +31,7 @@ public class InputManager extends InputAdapter {
 
     @Override
     public boolean keyUp(int keycode) {
-        double time = timeSupplier.getAsDouble();
+        double time = timeSupplier.getAsDouble() - Settings.inputDelay;
         String key = Input.Keys.toString(keycode);
 
         eventBuffer.add(new InputEvent(time, key, InputEvent.State.UP));
