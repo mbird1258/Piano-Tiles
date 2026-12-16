@@ -41,18 +41,19 @@ public class ScreenDrawer {
     private DrawObject drawScore(double score) {
         String text = String.format("%.0f", score);
 
-        return new DrawObject.Text(assets.getFont(), text, Settings.scoreX, Settings.scoreY, Settings.scoreCenterX,
-                Settings.scoreCenterY);
+        return new DrawObject.Text(assets.getFont(), text, Settings.scoreX(), Settings.scoreY(),
+                Settings.scoreCenterX(),
+                Settings.scoreCenterY());
     }
 
     private List<DrawObject> drawHealthBar(double health) {
-        double xFill = health * Settings.aspectX;
-        double y = Settings.aspectY - Settings.healthBarHeight;
+        double xFill = health * Settings.aspectX();
+        double y = Settings.aspectY() - Settings.healthBarHeight();
 
         return List.of(
-                new DrawObject.Sprite(assets.getHealthBarBackTexture(), 0, y, Settings.aspectX,
-                        Settings.healthBarHeight),
-                new DrawObject.Sprite(assets.getHealthBarFillTexture(), 0, y, xFill, Settings.healthBarHeight));
+                new DrawObject.Sprite(assets.getHealthBarBackTexture(), 0, y, Settings.aspectX(),
+                        Settings.healthBarHeight()),
+                new DrawObject.Sprite(assets.getHealthBarFillTexture(), 0, y, xFill, Settings.healthBarHeight()));
     }
 
     private List<DrawObject> drawNotes(Beatmap song, double time) {

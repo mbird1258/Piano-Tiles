@@ -23,8 +23,8 @@ public class Assets {
         longNoteTexture = new Texture(folder + "LongNote.png");
         font = new BitmapFont();
 
-        healthBarFillTexture = solid(Color.valueOf(Settings.healthBarFillHex));
-        healthBarBackTexture = solid(Color.valueOf(Settings.healthBarBackHex));
+        healthBarFillTexture = solid(Color.valueOf(Settings.healthBarFillHex()));
+        healthBarBackTexture = solid(Color.valueOf(Settings.healthBarBackHex()));
     }
 
     public static Assets load(String folder) {

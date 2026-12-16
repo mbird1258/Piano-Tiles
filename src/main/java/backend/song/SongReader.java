@@ -37,7 +37,7 @@ public class SongReader {
                 int lane = Integer.parseInt(cells[1]);
                 double startTime = Double.parseDouble(cells[2]);
                 double endTime = Double.parseDouble(cells[3]);
-                double judgeInterval = Settings.judgeIntervalModifier * Double.parseDouble(cells[4]);
+                double judgeInterval = Settings.judgeIntervalModifier() * Double.parseDouble(cells[4]);
 
                 switch (type) {
                     case 0:

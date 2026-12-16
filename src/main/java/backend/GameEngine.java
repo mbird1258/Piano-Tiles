@@ -23,15 +23,15 @@ public class GameEngine {
     public GameEngine(Path beatmapFile, Path songFile, Scorer scorer) {
         beatmap = SongReader.readFile(beatmapFile);
 
-        if (beatmap.beatmap().size() != Settings.laneKeys.size()) {
+        if (beatmap.beatmap().size() != Settings.laneKeys().size()) {
             throw new RuntimeException("Beatmap lane count & # inputs mismatch");
         }
 
         this.audioPlayer = new AudioPlayer(songFile);
         this.clock = new Clock(audioPlayer);
-        this.healthbar = new HealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier,
-                beatmap.lifeGainPerScore() * Settings.lifeGainModifier);
-        this.eventManager = new EventManager(0, Settings.laneKeys, new Beatmap(beatmap), scorer, healthbar);
+        this.healthbar = new HealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier(),
+                beatmap.lifeGainPerScore() * Settings.lifeGainModifier());
+        this.eventManager = new EventManager(0, Settings.laneKeys(), new Beatmap(beatmap), scorer, healthbar);
     }
 
     public void start() {

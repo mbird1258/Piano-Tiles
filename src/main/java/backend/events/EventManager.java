@@ -20,7 +20,7 @@ public class EventManager {
     public EventManager(double time, List<String> laneKeys, Beatmap song, Scorer scorer, HealthBar healthBar) {
         laneTimingManagers = IntStream.range(0, laneKeys.size())
                 .mapToObj(lane -> new TimingManager(time, laneKeys.get(lane), song.beatmap().get(lane), scorer,
-                        Settings.inputCostMult * song.inputCost()))
+                        Settings.inputCostMult() * song.inputCost()))
                 .collect(Collectors.toCollection(ArrayList::new));
 
         this.healthBar = healthBar;

@@ -28,7 +28,7 @@ public class FrontendEngine extends Game {
         config.setTitle("Piano Tiles");
         config.useVsync(true);
         config.setForegroundFPS(Lwjgl3ApplicationConfiguration.getDisplayMode().refreshRate + 1);
-        config.setWindowedMode(Settings.windowWidth, Settings.windowHeight);
+        config.setWindowedMode(Settings.windowWidth(), Settings.windowHeight());
 
         new Lwjgl3Application(new FrontendEngine(game, assetFolder), config);
     }
@@ -37,11 +37,11 @@ public class FrontendEngine extends Game {
     public void create() {
         assets = Assets.load(assetFolder);
 
-        FitViewport viewport = new FitViewport(Settings.aspectX, Settings.aspectY);
+        FitViewport viewport = new FitViewport(Settings.aspectX(), Settings.aspectY());
         renderer = new Renderer(viewport);
 
-        Layout layout = new Layout(game.getBeatmap().beatmap().size(), Settings.lanePadding,
-                game.getBeatmap().fallSpeed() * Settings.fallSpeedModifier);
+        Layout layout = new Layout(game.getBeatmap().beatmap().size(), Settings.lanePadding(),
+                game.getBeatmap().fallSpeed() * Settings.fallSpeedModifier());
         screenDrawer = new ScreenDrawer(layout, assets);
 
         inputManager = new InputManager(game::getTime);

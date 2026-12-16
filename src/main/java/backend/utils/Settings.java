@@ -7,31 +7,31 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class Settings {
-    public static List<String> laneKeys;
-    public static double lifeDrainModifier;
-    public static double lifeGainModifier;
-    public static double judgeIntervalModifier;
-    public static double fallSpeedModifier;
-    public static double musicVolume;
-    public static double hitVolume;
-    public static int windowWidth;
-    public static int windowHeight;
-    public static double scoreX;
-    public static double scoreY;
-    public static boolean scoreCenterX;
-    public static boolean scoreCenterY;
-    public static double healthBarHeight;
-    public static String healthBarFillHex;
-    public static String healthBarBackHex;
-    public static double lanePadding;
-    public static double perfectTime;
-    public static double perfectScore;
-    public static double inputCostMult;
-    public static double inputDelay;
+    private static List<String> laneKeys;
+    private static double lifeDrainModifier;
+    private static double lifeGainModifier;
+    private static double judgeIntervalModifier;
+    private static double fallSpeedModifier;
+    private static double musicVolume;
+    private static double hitVolume;
+    private static int windowWidth;
+    private static int windowHeight;
+    private static double scoreX;
+    private static double scoreY;
+    private static boolean scoreCenterX;
+    private static boolean scoreCenterY;
+    private static double healthBarHeight;
+    private static String healthBarFillHex;
+    private static String healthBarBackHex;
+    private static double lanePadding;
+    private static double perfectTime;
+    private static double perfectScore;
+    private static double inputCostMult;
+    private static double inputDelay;
 
-    public static final int aspectX = 1920;
-    public static final int aspectY = 1080;
-    public static final double scoreLineY = 165.0 / 1080 * aspectY;
+    private static final int aspectX = 1920;
+    private static final int aspectY = 1080;
+    private static final double scoreLineY = 165.0 / 1080 * aspectY;
 
     public static void readConfig(Path file) {
         try {
@@ -64,4 +64,101 @@ public class Settings {
             throw new UncheckedIOException(e);
         }
     }
+
+    public static List<String> laneKeys() {
+        return laneKeys;
+    }
+
+    public static double lifeDrainModifier() {
+        return lifeDrainModifier;
+    }
+
+    public static double lifeGainModifier() {
+        return lifeGainModifier;
+    }
+
+    public static double judgeIntervalModifier() {
+        return judgeIntervalModifier;
+    }
+
+    public static double fallSpeedModifier() {
+        return fallSpeedModifier;
+    }
+
+    public static double musicVolume() {
+        return musicVolume;
+    }
+
+    public static double hitVolume() {
+        return hitVolume;
+    }
+
+    public static int windowWidth() {
+        return windowWidth;
+    }
+
+    public static int windowHeight() {
+        return windowHeight;
+    }
+
+    public static double scoreX() {
+        return scoreX;
+    }
+
+    public static double scoreY() {
+        return scoreY;
+    }
+
+    public static boolean scoreCenterX() {
+        return scoreCenterX;
+    }
+
+    public static boolean scoreCenterY() {
+        return scoreCenterY;
+    }
+
+    public static double healthBarHeight() {
+        return healthBarHeight;
+    }
+
+    public static String healthBarFillHex() {
+        return healthBarFillHex;
+    }
+
+    public static String healthBarBackHex() {
+        return healthBarBackHex;
+    }
+
+    public static double lanePadding() {
+        return lanePadding;
+    }
+
+    public static double perfectTime() {
+        return perfectTime;
+    }
+
+    public static double perfectScore() {
+        return perfectScore;
+    }
+
+    public static double inputCostMult() {
+        return inputCostMult;
+    }
+
+    public static double inputDelay() {
+        return inputDelay;
+    }
+
+    public static int aspectX() {
+        return aspectX;
+    }
+
+    public static int aspectY() {
+        return aspectY;
+    }
+
+    public static double scoreLineY() {
+        return scoreLineY;
+    }
+
 }

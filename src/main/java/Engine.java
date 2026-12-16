@@ -20,7 +20,7 @@ public class Engine {
         int scorerInd = Integer.parseInt(args[1]);
 
         Scorer scorer = switch (scorerInd) {
-            case 1 -> new Scorer1(Settings.perfectTime, Settings.perfectScore);
+            case 1 -> new Scorer1(Settings.perfectTime(), Settings.perfectScore());
             default -> throw new RuntimeException("invalid scorer argument");
         };
 
