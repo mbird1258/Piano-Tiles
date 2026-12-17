@@ -7,7 +7,7 @@ public abstract sealed class Note permits ShortNote, LongNote {
     protected final double startTime;
     protected final double endTime;
 
-    public Note(double startTime, double endTime) {
+    protected Note(double startTime, double endTime) {
         this.startTime = startTime;
         this.endTime = endTime;
     }
