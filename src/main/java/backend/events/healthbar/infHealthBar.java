@@ -1,13 +1,13 @@
-package backend.events;
+package backend.events.healthbar;
 
-public class HealthBar {
+public class infHealthBar implements HealthBar {
     private final double drainRate;
     private final double gainPerScore;
     private double lastUpdateTime;
     private double lastUpdateScore;
     private double health;
 
-    public HealthBar(double drainRate, double gainPerScore) {
+    public infHealthBar(double drainRate, double gainPerScore) {
         this.drainRate = drainRate;
         this.gainPerScore = gainPerScore;
         this.lastUpdateTime = 0;
@@ -16,7 +16,8 @@ public class HealthBar {
     }
 
     public void update(double time, double score) {
-        health = Math.clamp(health - drainRate * (time - lastUpdateTime) + gainPerScore * (score - lastUpdateScore), 0, 1);
+        health = Math.clamp(health - drainRate * (time - lastUpdateTime) + gainPerScore * (score - lastUpdateScore),
+                0, 1);
         lastUpdateTime = time;
         lastUpdateScore = score;
     }
@@ -26,6 +27,6 @@ public class HealthBar {
     }
 
     public boolean dead() {
-        return health == 0;
+        return false;
     }
 }

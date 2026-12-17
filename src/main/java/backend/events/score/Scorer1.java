@@ -16,6 +16,10 @@ public class Scorer1 implements Scorer {
             return modifier * perfectScore;
         }
 
+        if (Math.abs(t2 - t1) >= interval) {
+            return 0;
+        }
+
         return modifier * perfectScore
                 * (1 - Math.pow(Math.max(0, Math.abs(t2 - t1) - perfectTime) / (interval - perfectTime), 2.0 / 3));
     }

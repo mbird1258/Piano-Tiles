@@ -3,13 +3,13 @@ package backend;
 import java.util.List;
 
 import backend.events.EventManager;
-import backend.events.HealthBar;
+import backend.events.healthbar.HealthBar;
 import backend.events.inputs.InputEvent;
 import backend.events.score.Scorer;
 import backend.song.Beatmap;
 import backend.utils.AudioPlayer;
-import backend.utils.Clock;
 import backend.utils.Settings;
+import backend.utils.clock.Clock;
 
 public class GameEngine {
     private final AudioPlayer audioPlayer;

@@ -1,9 +1,11 @@
-package backend.utils;
+package backend.utils.clock;
 
-public class Clock {
+import backend.utils.AudioPlayer;
+
+public class AudioClock implements Clock {
     private final AudioPlayer audioPlayer;
 
-    public Clock(AudioPlayer audioPlayer) {
+    public AudioClock(AudioPlayer audioPlayer) {
         this.audioPlayer = audioPlayer;
     }
 

@@ -7,6 +7,7 @@ import java.util.stream.IntStream;
 
 import backend.events.score.Scorer;
 import backend.FrameState;
+import backend.events.healthbar.HealthBar;
 import backend.events.inputs.InputEvent;
 import backend.song.Beatmap;
 import backend.utils.Settings;
