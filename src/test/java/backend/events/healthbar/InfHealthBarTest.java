@@ -17,7 +17,7 @@ public class InfHealthBarTest {
 
     private static Stream<Supplier<HealthBar>> healthBars() {
         return Stream.of(
-                () -> new infHealthBar(DRAIN_RATE, GAIN_PER_SCORE));
+                () -> new InfHealthBar(DRAIN_RATE, GAIN_PER_SCORE));
     }
 
     @ParameterizedTest

@@ -1,13 +1,13 @@
 package backend.events.healthbar;
 
-public class infHealthBar implements HealthBar {
+public class InfHealthBar implements HealthBar {
     private final double drainRate;
     private final double gainPerScore;
     private double lastUpdateTime;
     private double lastUpdateScore;
     private double health;
 
-    public infHealthBar(double drainRate, double gainPerScore) {
+    public InfHealthBar(double drainRate, double gainPerScore) {
         this.drainRate = drainRate;
         this.gainPerScore = gainPerScore;
         this.lastUpdateTime = 0;

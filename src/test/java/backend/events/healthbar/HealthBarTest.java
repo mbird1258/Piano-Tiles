@@ -17,7 +17,7 @@ public class HealthBarTest {
 
     private static Stream<Supplier<HealthBar>> healthBars() {
         return Stream.of(
-                () -> new cuspHealthBar(DRAIN_RATE, GAIN_PER_SCORE));
+                () -> new CuspHealthBar(DRAIN_RATE, GAIN_PER_SCORE));
     }
 
     @ParameterizedTest

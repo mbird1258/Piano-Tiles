@@ -1,13 +1,13 @@
 package backend.events.healthbar;
 
-public class cuspHealthBar implements HealthBar {
+public class CuspHealthBar implements HealthBar {
     private final double drainRate;
     private final double gainPerScore;
     private double lastUpdateTime;
     private double lastUpdateScore;
     private double health;
 
-    public cuspHealthBar(double drainRate, double gainPerScore) {
+    public CuspHealthBar(double drainRate, double gainPerScore) {
         this.drainRate = drainRate;
         this.gainPerScore = gainPerScore;
         this.lastUpdateTime = 0;

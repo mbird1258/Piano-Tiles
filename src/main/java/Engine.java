@@ -2,8 +2,8 @@ import java.nio.file.Path;
 
 import backend.GameEngine;
 import backend.events.healthbar.HealthBar;
-import backend.events.healthbar.cuspHealthBar;
-import backend.events.healthbar.infHealthBar;
+import backend.events.healthbar.CuspHealthBar;
+import backend.events.healthbar.InfHealthBar;
 import backend.events.score.Scorer;
 import backend.events.score.Scorer1;
 import backend.song.Beatmap;
@@ -42,9 +42,9 @@ public class Engine {
         Clock clock = new AudioClock(audioPlayer);
 
         HealthBar healthBar = switch (healthBarInd) {
-            case 1 -> new cuspHealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier(),
+            case 1 -> new CuspHealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier(),
                     beatmap.lifeGainPerScore() * Settings.lifeGainModifier());
-            case 2 -> new infHealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier(),
+            case 2 -> new InfHealthBar(beatmap.lifeDrainRate() * Settings.lifeDrainModifier(),
                     beatmap.lifeGainPerScore() * Settings.lifeGainModifier());
             default -> throw new RuntimeException("invalid health bar argument");
         };
