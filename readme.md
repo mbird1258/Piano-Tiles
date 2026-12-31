@@ -8,7 +8,7 @@ Rhythm game built in Java with libGDX, inspired by the phone game that goes by t
 
 ## Run
 
-run `./gradlew run [name] [scorerInd] [healthBarInd]` from the folder
+run `./gradlew run --args "[name] [scorerInd] [healthBarInd]"` from the folder
 
 Requires JDK 25
 
